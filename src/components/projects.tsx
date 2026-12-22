@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRightIcon, GitHubIcon } from "./icons";
+import { ArrowUpRightIcon, GitHubIcon, InfoIcon } from "./icons";
 import { SectionTitle } from "./section-title";
 
 function Tags({ items }: { items: string[] }) {
@@ -39,6 +39,80 @@ function IconLink({
   );
 }
 
+/** Card com o print (2400x2080) em uma janela de navegador, fundido ao card por um degradê. */
+function BrowserProject({
+  title,
+  badge,
+  address,
+  image,
+  alt,
+  tags,
+  href,
+  note,
+  children,
+}: {
+  title: string;
+  badge: string;
+  address: string;
+  image: string;
+  alt: string;
+  tags: string[];
+  href?: string;
+  note?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <article className="group overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
+      <div className="relative overflow-hidden bg-sand/45 px-4 pt-5 sm:px-12 sm:pt-10 dark:bg-ink">
+        <div className="overflow-hidden rounded-t-xl bg-white shadow-xl ring-1 ring-ink/15 transition-transform duration-500 group-hover:-translate-y-1">
+          <div
+            aria-hidden
+            className="flex items-center gap-1.5 bg-ink px-3 py-2 sm:px-4 sm:py-2.5 dark:bg-night"
+          >
+            <span className="h-2 w-2 rounded-full bg-clay" />
+            <span className="h-2 w-2 rounded-full bg-flame" />
+            <span className="h-2 w-2 rounded-full bg-sand" />
+            <span className="ml-2 text-[10px] leading-none text-paper/80 sm:text-[11px]">
+              {address}
+            </span>
+          </div>
+          <Image
+            src={image}
+            alt={alt}
+            width={2400}
+            height={2080}
+            sizes="(min-width: 768px) 672px, 100vw"
+            className="h-auto w-full"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[21%] bg-gradient-to-t from-panel from-20% to-transparent" />
+      </div>
+
+      <div className="relative -mt-6 flex flex-col gap-3 p-5 text-foreground sm:-mt-12 sm:p-6">
+        {href && (
+          <div className="absolute top-5 right-5 sm:top-6 sm:right-6">
+            <IconLink href={href} label={`Abrir ${title}`}>
+              <ArrowUpRightIcon className="h-[18px] w-[18px]" />
+            </IconLink>
+          </div>
+        )}
+        <span className="w-fit rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
+          {badge}
+        </span>
+        <h3 className="text-xl font-semibold">{title}</h3>
+        <p className="max-w-xl text-sm leading-6 text-foreground/80">{children}</p>
+        {note && (
+          <p className="flex w-fit max-w-xl items-start gap-2.5 rounded-lg bg-flame/20 px-3.5 py-2.5 text-xs leading-5 ring-1 ring-flame/60 dark:bg-flame/10 dark:ring-flame/40">
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+            <span>{note}</span>
+          </p>
+        )}
+        <Tags items={tags} />
+      </div>
+    </article>
+  );
+}
+
 const phones = [
   { src: "/projects/5sinergias-home.png", alt: "Tela inicial do 5Sinergias Scan" },
   { src: "/projects/5sinergias-scanner.png", alt: "Tela de captura do ambiente" },
@@ -63,51 +137,18 @@ export function Projects() {
       />
 
       <div className="mt-8 flex flex-col gap-6">
-        {/* CV Match AI — print do app em uma janela de navegador */}
-        <article className="group overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
-          <div className="relative overflow-hidden bg-sand/45 px-4 pt-5 sm:px-12 sm:pt-10 dark:bg-ink">
-            <div className="overflow-hidden rounded-t-xl bg-white shadow-xl ring-1 ring-ink/15 transition-transform duration-500 group-hover:-translate-y-1">
-              <div
-                aria-hidden
-                className="flex items-center gap-1.5 bg-ink px-3 py-2 sm:px-4 sm:py-2.5 dark:bg-night"
-              >
-                <span className="h-2 w-2 rounded-full bg-clay" />
-                <span className="h-2 w-2 rounded-full bg-flame" />
-                <span className="h-2 w-2 rounded-full bg-sand" />
-                <span className="ml-2 text-[10px] leading-none text-paper/80 sm:text-[11px]">
-                  cvmatch-ai.com.br
-                </span>
-              </div>
-              <Image
-                src="/projects/cvmatch-app.png"
-                alt="CV Match AI com um currículo anexado e a descrição da vaga preenchida"
-                width={2400}
-                height={2080}
-                sizes="(min-width: 768px) 672px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-            {/* O degradê cai na área vazia do print, abaixo do botão. */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[21%] bg-gradient-to-t from-panel from-20% to-transparent" />
-          </div>
-
-          <div className="relative -mt-6 flex sm:-mt-12 flex-col gap-3 p-5 text-foreground sm:p-6">
-            <div className="absolute top-5 right-5 sm:top-6 sm:right-6">
-              <IconLink href="https://cvmatch-ai.com.br" label="Abrir CV Match AI">
-                <ArrowUpRightIcon className="h-[18px] w-[18px]" />
-              </IconLink>
-            </div>
-            <span className="w-fit rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
-              Concluído
-            </span>
-            <h3 className="text-xl font-semibold">CV Match AI</h3>
-            <p className="max-w-xl text-sm leading-6 text-foreground/80">
-              Analisa a compatibilidade entre currículo e vaga com IA, aponta as
-              palavras-chave que faltam e reescreve o CV otimizado para ATS.
-            </p>
-            <Tags items={["Next.js", "TypeScript", "IA"]} />
-          </div>
-        </article>
+        <BrowserProject
+          title="CV Match AI"
+          badge="Concluído"
+          address="cvmatch-ai.com.br"
+          image="/projects/cvmatch-app.png"
+          alt="CV Match AI com um currículo anexado e a descrição da vaga preenchida"
+          tags={["Next.js", "TypeScript", "IA"]}
+          href="https://cvmatch-ai.com.br"
+        >
+          Analisa a compatibilidade entre currículo e vaga com IA, aponta as
+          palavras-chave que faltam e reescreve o CV otimizado para ATS.
+        </BrowserProject>
 
         {/* 5Sinergias Scan — fotos do hackathon ao fundo, telas do app na frente */}
         <article className="group relative overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
@@ -188,6 +229,26 @@ export function Projects() {
           </div>
 
         </article>
+
+        {/* Sem link: o painel é de uso privado da cliente. */}
+        <BrowserProject
+          title="Painel do Ateliê"
+          badge="Projeto para cliente"
+          address="Ateliê — fila de produção"
+          image="/projects/atelie-painel.png"
+          alt="Painel do ateliê com as tarefas do dia, os valores a receber e a fila de pedidos"
+          tags={["Next.js", "TypeScript", "Supabase"]}
+          note={
+            <>
+              <strong className="font-semibold text-accent">Dados fictícios.</strong>{" "}
+              Os pedidos, nomes e valores da imagem são inventados, para preservar
+              a cliente.
+            </>
+          }
+        >
+          Feito para uma artesã que pinta peças à mão: calcula o prazo de cada
+          pedido e mostra, logo na abertura, o que fazer hoje para nada atrasar.
+        </BrowserProject>
 
         {/* DiceVision — detecções reais do modelo sobre uma foto de teste */}
         <article className="group overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
