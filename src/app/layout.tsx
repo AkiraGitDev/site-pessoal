@@ -18,7 +18,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: fal
 const raleway = Raleway({ variable: "--font-raleway", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
-  title: "Thiago Akira | Engenheiro de Software",
+  title: "Thiago Akira",
   description:
     "Engenheiro de Software focado em mobile com React Native & TypeScript. São Luís, MA.",
   openGraph: {
