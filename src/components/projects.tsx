@@ -2,17 +2,13 @@ import Image from "next/image";
 import { ArrowUpRightIcon, GitHubIcon } from "./icons";
 import { SectionTitle } from "./section-title";
 
-function Tags({ items, onDark = false }: { items: string[]; onDark?: boolean }) {
+function Tags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.map((t) => (
         <li
           key={t}
-          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none ring-1 ${
-            onDark
-              ? "bg-white/10 text-white/90 ring-white/20"
-              : "bg-ink/10 text-foreground ring-ink/20 dark:bg-paper/10 dark:ring-paper/20"
-          }`}
+          className="rounded-full bg-ink/10 px-2.5 py-1 text-[11px] font-semibold leading-none text-foreground ring-1 ring-ink/20 dark:bg-white/10 dark:ring-white/20"
         >
           {t}
         </li>
@@ -59,7 +55,7 @@ export function Projects() {
 
       <div className="mt-8 flex flex-col gap-6">
         {/* CV Match AI — print desktop */}
-        <article className="group relative overflow-hidden rounded-2xl bg-night shadow-lg ring-1 ring-line">
+        <article className="group relative overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
           <div className="relative aspect-[4/5] sm:aspect-[16/10]">
             <Image
               src="/projects/cvmatch-desktop.png"
@@ -68,7 +64,7 @@ export function Projects() {
               sizes="(min-width: 768px) 768px, 100vw"
               className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night from-15% via-night/80 via-45% to-transparent to-75%" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-panel from-15% via-panel/80 via-45% to-transparent to-75%" />
           </div>
 
           <div className="absolute top-4 right-4 flex gap-2">
@@ -77,22 +73,47 @@ export function Projects() {
             </IconLink>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-white sm:p-6">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-foreground sm:p-6">
             <span className="w-fit rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
-              Em produção
+              Concluído
             </span>
             <h3 className="text-xl font-semibold">CV Match AI</h3>
-            <p className="max-w-xl text-sm leading-6 text-white/80">
+            <p className="max-w-xl text-sm leading-6 text-foreground/80">
               Analisa a compatibilidade entre currículo e vaga com IA, aponta as
               palavras-chave que faltam e reescreve o CV otimizado para ATS.
             </p>
-            <Tags items={["Next.js", "TypeScript", "IA"]} onDark />
+            <Tags items={["Next.js", "TypeScript", "IA"]} />
           </div>
         </article>
 
-        {/* 5Sinergias Scan — app mobile em molduras de celular */}
-        <article className="group relative overflow-hidden rounded-2xl bg-night ring-1 ring-line">
-          <div className="absolute top-4 right-4 z-10 flex gap-2">
+        {/* 5Sinergias Scan — fotos do hackathon ao fundo, telas do app na frente */}
+        <article className="group relative overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
+          <div className="absolute inset-x-0 top-0 h-60 overflow-hidden sm:h-[26rem]">
+            <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.02]">
+              <div className="absolute inset-y-0 left-0 w-[56%]">
+                <Image
+                  src="/projects/5sinergias-pitch.jpg"
+                  alt="Thiago Akira ao microfone, abrindo o pitch para a plateia"
+                  fill
+                  sizes="(min-width: 640px) 560px, 80vw"
+                  className="object-cover object-[85%_50%]"
+                />
+              </div>
+              {/* A máscara funde as duas fotos no meio do card. */}
+              <div className="absolute inset-y-0 right-0 w-[56%] [mask-image:linear-gradient(to_right,transparent,black_22%)]">
+                <Image
+                  src="/projects/5sinergias-premiacao.jpg"
+                  alt="Thiago Akira e um colega segurando juntos o troféu"
+                  fill
+                  sizes="(min-width: 640px) 560px, 80vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-panel from-5% via-panel/70 via-35% to-transparent to-70%" />
+          </div>
+
+          <div className="absolute top-4 left-4 z-10 flex gap-2 lg:right-4 lg:left-auto">
             <IconLink
               href="https://github.com/AkiraGitDev/5sinergias-scan"
               label="Código do 5Sinergias Scan no GitHub"
@@ -107,20 +128,20 @@ export function Projects() {
             </IconLink>
           </div>
 
-          <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="flex flex-col gap-3 pt-12 text-white md:pt-0 md:pb-2">
+          <div className="relative grid gap-6 p-5 pt-44 sm:p-6 sm:pt-72 md:grid-cols-[1fr_auto] md:items-end">
+            <div className="flex flex-col gap-3 text-foreground md:pb-2">
               <span className="w-fit whitespace-nowrap rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
                 🏆 2º lugar · Hackathon 2026
               </span>
               <h3 className="text-xl font-semibold">5Sinergias Scan</h3>
-              <p className="max-w-sm text-sm leading-6 text-white/80">
+              <p className="max-w-sm text-sm leading-6 text-foreground/80">
                 MVP construído em 4 dias: fotografe um ambiente de trabalho e a
                 IA faz o diagnóstico 5S, com ações práticas em segundos.
               </p>
-              <Tags items={["Next.js", "TypeScript", "IA", "Figma"]} onDark />
+              <Tags items={["Next.js", "TypeScript", "IA", "Figma"]} />
             </div>
 
-            <div className="flex justify-center gap-3 pt-10 md:pt-16">
+            <div className="flex justify-center gap-3 pt-6 md:pt-0">
               {phones.map((p, i) => (
                 <div
                   key={p.src}
@@ -142,6 +163,7 @@ export function Projects() {
               ))}
             </div>
           </div>
+
         </article>
       </div>
     </section>

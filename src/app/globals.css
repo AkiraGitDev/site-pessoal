@@ -12,6 +12,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-card: var(--card);
+  --color-panel: var(--panel);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-flame: #ffb162;
@@ -29,6 +30,7 @@
   --foreground: #2c3b4d;
   --muted: #6b7785;
   --card: #ffffff;
+  --panel: #ffffff; /* cards com foto ao fundo */
   --line: rgb(201 193 177 / 0.6);
   --accent: #a35139;
 }
@@ -38,6 +40,7 @@
   --foreground: #d8d2c4;
   --muted: #9aa3ad;
   --card: #223040;
+  --panel: #1b2632;
   --line: #2c3b4d;
   --accent: #ffb162;
   color-scheme: dark;

@@ -19,17 +19,21 @@ export function Hero() {
       {/* Foto + nome */}
       <div className="animate-fade-up flex shrink-0 flex-row items-center gap-4 sm:flex-col sm:gap-6">
         <Image
-          src="/profile.jpeg"
+          src="/profile-akira.jpg"
           alt="Foto de Thiago Akira"
-          width={900}
-          height={1600}
+          width={548}
+          height={685}
           sizes="(min-width: 640px) 288px, 96px"
           priority
           className="aspect-[4/5] w-24 rounded-2xl object-cover shadow-md sm:w-72 sm:rounded-3xl sm:shadow-xl"
         />
         <div className="flex flex-col items-start gap-0.5 text-left sm:items-center sm:gap-1 sm:text-center">
-          <p className="text-xs text-muted sm:text-sm">Oi! Eu sou o</p>
-          <h1 className="text-xl font-bold sm:text-3xl">Thiago Akira :)</h1>
+          <h1 className="flex flex-col gap-0.5 sm:gap-1">
+            <span className="text-xs font-normal text-muted sm:text-sm">
+              Oi! Meu nome é{" "}
+            </span>
+            <span className="text-xl font-bold sm:text-3xl">Akira :)</span>
+          </h1>
           <p className="text-sm text-accent sm:text-base">
             <Typewriter
               words={[

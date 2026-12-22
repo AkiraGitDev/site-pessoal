@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SectionTitle } from "./section-title";
 
 const experiences = [
@@ -5,12 +6,16 @@ const experiences = [
     company: "Software House UNDB",
     period: "Jul 2024 — Atual",
     location: "São Luís, MA · Híbrido",
+    photo: {
+      src: "/experience/software-house-undb.jpg",
+      alt: "Thiago Akira com três colegas no Laboratório de Tecnologia da UNDB",
+    },
     roles: [
       {
         title: "Estagiário de Engenharia de Software",
         bullets: [
           "Desenvolvimento e manutenção de aplicações mobile em React Native e TypeScript.",
-          "Gestão do time como Scrum Master e Tech Lead interino.",
+          "Gestão do time como Scrum Master.",
           "Interface direta com clientes, do levantamento de requisitos à homologação.",
         ],
       },
@@ -20,6 +25,10 @@ const experiences = [
     company: "SEFAZ-MA",
     period: "Jul 2025 — Atual",
     location: "São Luís, MA",
+    photo: {
+      src: "/experience/sefaz-ma-fundo-desfocado.jpg",
+      alt: "Thiago Akira de terno na SEFAZ-MA",
+    },
     roles: [
       {
         title: "Analista de Dados Jr",
@@ -55,6 +64,14 @@ export function Experience() {
 
             <div className="relative flex min-w-0 flex-col gap-6 md:border-l-2 md:border-line md:pb-16 md:pl-8 md:group-last:pb-0">
               <span className="absolute top-2.5 -left-[7px] hidden h-3 w-3 rounded-full bg-flame ring-4 ring-background md:block" />
+              <Image
+                src={exp.photo.src}
+                alt={exp.photo.alt}
+                width={1200}
+                height={750}
+                sizes="(min-width: 768px) 470px, 90vw"
+                className="aspect-[16/10] w-full rounded-2xl object-cover shadow-md ring-1 ring-line"
+              />
               {exp.roles.map((role) => (
                 <div key={role.title}>
                   <h4 className="text-base font-semibold">{role.title}</h4>
