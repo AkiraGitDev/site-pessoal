@@ -74,6 +74,11 @@ export const socials = [
     href: "https://www.linkedin.com/in/akiradeveloper/",
     Icon: LinkedInIcon,
   },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@eumestreakira",
+    Icon: YouTubeIcon,
+  },
   { label: "X", href: "https://x.com/jpnakira_", Icon: XIcon },
   { label: "E-mail", href: "mailto:thiagoakira00@gmail.com", Icon: MailIcon },
 ];

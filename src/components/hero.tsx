@@ -41,6 +41,7 @@ export function Hero() {
                 "Dev Mobile",
                 "Analista de Dados",
                 "Hackathoner",
+                "Nerd",
               ]}
             />
           </p>

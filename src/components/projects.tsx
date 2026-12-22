@@ -45,6 +45,15 @@ const phones = [
   { src: "/projects/5sinergias-diagnostico.png", alt: "Diagnóstico gerado pela IA" },
 ];
 
+/* Saída do modelo para a foto (posição em % da imagem, confiança arredondada). */
+const detections = [
+  { face: 2, confidence: 87, left: 44.5, top: 19.6, width: 9.1, height: 13.1 },
+  { face: 5, confidence: 84, left: 60.9, top: 74.9, width: 9.7, height: 13.3 },
+  { face: 5, confidence: 65, left: 54.1, top: 8.1, width: 9.4, height: 13.2 },
+  { face: 2, confidence: 63, left: 22.5, top: 78.8, width: 9.2, height: 12.6 },
+  { face: 6, confidence: 55, left: 60.3, top: 31.8, width: 9.3, height: 13.1 },
+];
+
 export function Projects() {
   return (
     <section id="projetos" className="mb-24 scroll-mt-10">
@@ -54,26 +63,40 @@ export function Projects() {
       />
 
       <div className="mt-8 flex flex-col gap-6">
-        {/* CV Match AI — print desktop */}
-        <article className="group relative overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
-          <div className="relative aspect-[4/5] sm:aspect-[16/10]">
-            <Image
-              src="/projects/cvmatch-desktop.png"
-              alt="Página inicial do CV Match AI"
-              fill
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-panel from-15% via-panel/80 via-45% to-transparent to-75%" />
+        {/* CV Match AI — print do app em uma janela de navegador */}
+        <article className="group overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
+          <div className="relative overflow-hidden bg-sand/45 px-4 pt-5 sm:px-12 sm:pt-10 dark:bg-ink">
+            <div className="overflow-hidden rounded-t-xl bg-white shadow-xl ring-1 ring-ink/15 transition-transform duration-500 group-hover:-translate-y-1">
+              <div
+                aria-hidden
+                className="flex items-center gap-1.5 bg-ink px-3 py-2 sm:px-4 sm:py-2.5 dark:bg-night"
+              >
+                <span className="h-2 w-2 rounded-full bg-clay" />
+                <span className="h-2 w-2 rounded-full bg-flame" />
+                <span className="h-2 w-2 rounded-full bg-sand" />
+                <span className="ml-2 text-[10px] leading-none text-paper/80 sm:text-[11px]">
+                  cvmatch-ai.com.br
+                </span>
+              </div>
+              <Image
+                src="/projects/cvmatch-app.png"
+                alt="CV Match AI com um currículo anexado e a descrição da vaga preenchida"
+                width={2400}
+                height={2080}
+                sizes="(min-width: 768px) 672px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+            {/* O degradê cai na área vazia do print, abaixo do botão. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[21%] bg-gradient-to-t from-panel from-20% to-transparent" />
           </div>
 
-          <div className="absolute top-4 right-4 flex gap-2">
-            <IconLink href="https://cvmatch-ai.com.br" label="Abrir CV Match AI">
-              <ArrowUpRightIcon className="h-[18px] w-[18px]" />
-            </IconLink>
-          </div>
-
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-foreground sm:p-6">
+          <div className="relative -mt-6 flex sm:-mt-12 flex-col gap-3 p-5 text-foreground sm:p-6">
+            <div className="absolute top-5 right-5 sm:top-6 sm:right-6">
+              <IconLink href="https://cvmatch-ai.com.br" label="Abrir CV Match AI">
+                <ArrowUpRightIcon className="h-[18px] w-[18px]" />
+              </IconLink>
+            </div>
             <span className="w-fit rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
               Concluído
             </span>
@@ -164,6 +187,52 @@ export function Projects() {
             </div>
           </div>
 
+        </article>
+
+        {/* DiceVision — detecções reais do modelo sobre uma foto de teste */}
+        <article className="group overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
+          <div className="relative aspect-[10/7] overflow-hidden">
+            <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.02]">
+              <Image
+                src="/projects/dicevision-deteccao.jpg"
+                alt="Cinco dados coloridos com a face de cada um identificada pelo DiceVision: 2, 5, 5, 2 e 6"
+                fill
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="object-cover"
+              />
+              {detections.map((d) => (
+                <div
+                  key={`${d.left}-${d.top}`}
+                  aria-hidden
+                  className="absolute rounded-md border-2 border-clay"
+                  style={{
+                    left: `${d.left}%`,
+                    top: `${d.top}%`,
+                    width: `${d.width}%`,
+                    height: `${d.height}%`,
+                  }}
+                >
+                  <span className="absolute top-1/2 left-full ml-1.5 -translate-y-1/2 rounded bg-clay px-1.5 py-1 text-[10px] font-semibold leading-none whitespace-nowrap text-white sm:text-xs">
+                    {d.face} · {d.confidence}%
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[10%] bg-gradient-to-t from-panel to-transparent" />
+          </div>
+
+          <div className="flex flex-col gap-3 p-5 text-foreground sm:p-6">
+            <span className="w-fit rounded-full bg-flame px-2.5 py-1 text-[11px] font-semibold leading-none text-night">
+              Prova de conceito
+            </span>
+            <h3 className="text-xl font-semibold">DiceVision</h3>
+            <p className="max-w-xl text-sm leading-6 text-foreground/80">
+              Aponte a câmera para a mesa e a IA lê, em tempo real, a face de cada
+              dado de seis lados. Projeto em grupo da UNDB, com modelo treinado em
+              mais de 7 mil imagens.
+            </p>
+            <Tags items={["Python", "YOLOv8", "OpenCV", "Visão computacional"]} />
+          </div>
         </article>
       </div>
     </section>

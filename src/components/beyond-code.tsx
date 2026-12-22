@@ -9,7 +9,7 @@ export function BeyondCode() {
     <section id="fora-do-codigo" className="mb-24 scroll-mt-10">
       <SectionTitle
         title="Fora do código"
-        subtitle="Quando não estou programando, estou mestrando."
+        subtitle="Quando não estou programando, estou narrando aventuras."
       />
 
       <article className="group relative mt-8 overflow-hidden rounded-2xl bg-panel shadow-lg ring-1 ring-line">
