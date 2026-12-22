@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Raleway } from "next/font/google";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -12,6 +12,10 @@ const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+/* Fontes das marcas na linha do tempo (experience.tsx); ficam abaixo da dobra. */
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const raleway = Raleway({ variable: "--font-raleway", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   title: "Thiago Akira | Engenheiro de Software",
@@ -33,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} ${inter.variable} ${raleway.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
